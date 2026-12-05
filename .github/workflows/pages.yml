@@ -1,9 +1,7 @@
 name: Deploy static site to GitHub Pages
 
 on:
-  push:
-    branches:
-      - main
+  # Use this workflow only when GitHub Pages is configured for GitHub Actions.
   workflow_dispatch:
 
 permissions:

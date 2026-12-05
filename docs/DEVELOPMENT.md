@@ -123,6 +123,14 @@ python scripts/build_siop_wrapped.py
 
 Add `--standalone` to export `app/generated/siop-wrapped.html` with embedded styles, JavaScript, and SQL results. Open that file directly in a browser to use the recap offline.
 
+## Publishing to GitHub Pages
+
+GitHub Pages serves the root of the `gh-pages` branch at the existing project URL. For a site release, update the root of `gh-pages` to match the committed contents of `app/` on `main` and keep the `.nojekyll` marker. A push to `gh-pages` triggers the Pages build. Check the live Explorer and the link to Wrapped after the build succeeds.
+
+[The custom workflow](../.github/workflows/pages.yml) is available for manual runs if the repository switches its Pages source to GitHub Actions.
+
+## Local preview and collection
+
 Preview the static app locally:
 
 ```bash

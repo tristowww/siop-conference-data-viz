@@ -10,7 +10,7 @@ This project looks at public session information from the Society for Industrial
 
 Pick a year from 2022 to 2026 and flip through five cards on AI in the program. See what share of the collected records were AI-related, which themes led, and a session example from each of the top three. Download a square recap of the edition you choose.
 
-**[Download the interactive demo](https://github.com/tristowww/siop-conference-data-viz/releases/download/siop-wrapped-v1/siop-wrapped.html)** · **[Read the SQL](scripts/siop_wrapped.sql)**
+**[Play SIOP Wrapped](https://tristowww.github.io/siop-conference-data-viz/wrapped.html)** · [Read the SQL](scripts/siop_wrapped.sql) · [Download the offline demo](https://github.com/tristowww/siop-conference-data-viz/releases/download/siop-wrapped-v1/siop-wrapped.html)
 
 Open the downloaded HTML file in your browser to play. It includes all five editions and works offline.
 
