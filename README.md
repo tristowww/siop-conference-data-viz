@@ -10,7 +10,11 @@ This project looks at public session information from the Society for Industrial
 
 Pick a year from 2022 to 2026 and flip through five cards on AI in the program. See what share of the collected records were AI-related, which themes led, and a session example from each of the top three. Download a square recap of the edition you choose.
 
-**[Play SIOP Wrapped](https://tristowww.github.io/siop-conference-data-viz/wrapped.html)** · **[Read the SQL](scripts/siop_wrapped.sql)**
+**[Download the interactive demo](https://github.com/tristowww/siop-conference-data-viz/releases/download/siop-wrapped-v1/siop-wrapped.html)** · **[Read the SQL](scripts/siop_wrapped.sql)**
+
+Open the downloaded HTML file in your browser to play. It includes all five editions and works offline.
+
+[<img src="docs/siop-wrapped-2026.png" alt="2026 recap card showing that 30.6% of collected program records were AI-related" width="340">](https://github.com/tristowww/siop-conference-data-viz/releases/tag/siop-wrapped-v1)
 
 The recap is a small SQLite analysis of the [processed session records](data/processed/siop_ai_story_sessions.csv). The query counts the records, uses `LAG` for year-over-year changes, and uses `ROW_NUMBER` to rank themes within each year. [A Python standard-library script](scripts/build_siop_wrapped.py) exports the results as [JSON](app/data/siop_wrapped.json) for the static site. Rebuild it from the repository root with `python scripts/build_siop_wrapped.py`.
 

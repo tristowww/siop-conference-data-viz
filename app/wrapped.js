@@ -15,6 +15,7 @@ const formatShare = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 1,
 }).format;
 const stepNames = ["Cover", "AI in the program", "Top themes", "Session examples", "Recap"];
+const isLocalFile = window.location.protocol === "file:";
 
 let current = -1;
 let selectedYear;
@@ -46,30 +47,31 @@ function showCard(index, { navigate = false, focus = false } = {}) {
   next.textContent = index === cards.length - 1 ? "Replay ↻" : "Next →";
   downloadStatus.textContent = "";
 
-  if (navigate) window.history.pushState(null, "", `#${card.dataset.card}`);
+  if (navigate) {
+    const fragment = isLocalFile ? `${selectedYear}/${card.dataset.card}` : card.dataset.card;
+    window.history.pushState(null, "", `#${fragment}`);
+  }
   if (focus) {
     card.querySelector("h1, h2").focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
 }
 
-function showCardFromHash(focus) {
-  const slug = window.location.hash.slice(1);
-  const index = cards.findIndex((card) => card.dataset.card === slug);
-  if (index >= 0 || !slug || current < 0) showCard(Math.max(0, index), { focus });
-}
-
 function connectNavigation(editions) {
   function readLocation(focus) {
-    const year = Number(new URL(window.location.href).searchParams.get("year"));
-    const edition = editions.find((item) => item.year === year) ?? editions.at(-1);
+    const url = new URL(window.location.href);
+    const [first, second] = url.hash.slice(1).split("/");
+    const year = second ? first : url.searchParams.get("year");
+    const slug = second ?? first;
+    const edition = editions.find((item) => item.year === Number(year)) ?? editions.at(-1);
     if (selectedYear !== edition.year) {
       selectedYear = edition.year;
       editionControl.value = edition.year;
       values = renderEdition(edition, editions.filter((item) => item.year <= edition.year));
       downloadStatus.textContent = "";
     }
-    showCardFromHash(focus);
+    const index = cards.findIndex((card) => card.dataset.card === slug);
+    if (index >= 0 || !slug || current < 0) showCard(Math.max(0, index), { focus });
   }
 
   for (const edition of [...editions].reverse()) {
@@ -77,7 +79,8 @@ function connectNavigation(editions) {
   }
   editionControl.addEventListener("change", () => {
     const url = new URL(window.location.href);
-    url.searchParams.set("year", editionControl.value);
+    if (isLocalFile) url.hash = `${editionControl.value}/${cards[current].dataset.card}`;
+    else url.searchParams.set("year", editionControl.value);
     window.history.pushState(null, "", url);
     readLocation(false);
   });
@@ -278,9 +281,7 @@ function renderEdition(edition, years) {
 
 async function loadRecap() {
   try {
-    const response = await fetch("data/siop_wrapped.json");
-    if (!response.ok) throw new Error(`Analysis request returned ${response.status}`);
-    const { editions } = await response.json();
+    const { editions } = await readRecapData();
     if (!editions.length) throw new Error("The recap contains no editions");
     document.querySelector("#download").addEventListener("click", () => downloadRecap(values));
     connectNavigation(editions);
@@ -292,6 +293,15 @@ async function loadRecap() {
     loading.append(explorer);
     console.error(error);
   }
+}
+
+async function readRecapData() {
+  const embeddedData = document.querySelector("#wrapped-data");
+  if (embeddedData) return JSON.parse(embeddedData.textContent);
+
+  const response = await fetch("data/siop_wrapped.json");
+  if (!response.ok) throw new Error(`Analysis request returned ${response.status}`);
+  return response.json();
 }
 
 loadRecap();
