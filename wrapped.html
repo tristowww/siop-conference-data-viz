@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore five years of SIOP conference programs in an interactive AI recap. Pick an edition, see its leading themes, and download a recap card.">
+    <title>SIOP Wrapped · AI in the conference program</title>
+    <link rel="stylesheet" href="wrapped.css">
+    <script src="wrapped.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#story">Skip to the recap</a>
+    <header class="masthead shell">
+      <a class="wordmark" href="wrapped.html"><span aria-hidden="true">✳</span> SIOP Wrapped</a>
+      <div class="masthead-controls">
+        <label class="edition-control" hidden>Edition <select id="edition"></select></label>
+        <a class="return-link" href="index.html">AI Explorer <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <main class="shell" id="story" tabindex="-1">
+      <p id="loading" role="status">Loading the conference recap…</p>
+      <noscript><p>Enable JavaScript to view the recap, or <a href="data/siop_wrapped.json">open the recap data</a>.</p></noscript>
+      <nav class="story-progress" aria-label="Recap cards" hidden>
+        <div class="steps" id="steps"></div>
+        <p class="step-label" id="step-label" aria-hidden="true"></p>
+      </nav>
+
+      <section class="card cover" data-card="intro" aria-labelledby="intro-title" hidden>
+        <div class="card-copy">
+          <p class="eyebrow">The AI edition <span aria-hidden="true">/</span> <span data-value="year"></span></p>
+          <h1 id="intro-title" tabindex="-1">SIOP<br>Wrapped<span class="period">.</span></h1>
+          <p class="intro-copy">How much of the <span data-value="year"></span> program touched on AI? See the numbers, leading themes, and sessions behind them.</p>
+          <button class="action" id="start" type="button">Start the recap <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="cover-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit orbit-three"></div>
+          <div class="orbit orbit-four"></div>
+          <div class="orbit orbit-five"></div>
+          <span class="orbit-sun">✳</span>
+          <span class="orbit-dot"></span>
+          <span class="orbit-line"></span>
+        </div>
+        <p class="cover-caption"><span data-value="total"></span> collected program records</p>
+      </section>
+
+      <section class="card trend" data-card="the-shift" aria-labelledby="trend-title" hidden>
+        <div class="card-copy">
+          <p class="eyebrow">AI in the program</p>
+          <h2 id="trend-title" tabindex="-1"><span class="big-number" data-value="share"></span> of collected <span data-value="year"></span> records were AI-related.</h2>
+          <p id="comparison" class="comparison" hidden></p>
+          <p>The AI flag uses titles, descriptions, tracks, and formats. Program coverage and text detail vary by year.</p>
+        </div>
+        <figure class="figure">
+          <figcaption>AI-related share of collected records</figcaption>
+          <ol class="bars" id="year-bars" role="list"></ol>
+        </figure>
+      </section>
+
+      <section class="card themes" data-card="top-themes" aria-labelledby="themes-title" hidden>
+        <div class="card-copy">
+          <p class="eyebrow">The <span data-value="year"></span> program</p>
+          <h2 id="themes-title" tabindex="-1">The top three AI themes.</h2>
+          <p>Each AI-related record is grouped under one primary theme using text similarity to labeled examples.</p>
+        </div>
+        <ol class="ranking" id="theme-ranking" role="list"></ol>
+      </section>
+
+      <section class="card sessions" data-card="session-examples" aria-labelledby="sessions-title" hidden>
+        <div class="card-copy">
+          <p class="eyebrow">Inside the <span data-value="year"></span> program</p>
+          <h2 id="sessions-title" tabindex="-1">Three sessions from the program.</h2>
+          <p>One collected session title per leading theme.</p>
+        </div>
+        <ul class="session-list" id="session-list" role="list"></ul>
+      </section>
+
+      <section class="card recap" data-card="recap" aria-labelledby="recap-title" hidden>
+        <div class="card-copy">
+          <p class="eyebrow">The <span data-value="year"></span> recap</p>
+          <h2 id="recap-title" tabindex="-1">Take the recap with you.</h2>
+          <p>Program coverage and text detail vary across years. The recap describes the public records collected for this project.</p>
+          <div class="recap-actions">
+            <button class="action" id="download" type="button">Download recap <span aria-hidden="true">↓</span></button>
+            <a href="index.html">Explore the data <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="download-status" id="download-status" role="status"></p>
+        </div>
+        <div class="recap-poster">
+          <p class="eyebrow">✳ &nbsp; SIOP Wrapped</p>
+          <p class="poster-years">The AI edition / <span data-value="year"></span></p>
+          <p class="poster-number" data-value="share"></p>
+          <p class="poster-label">AI-related in <span data-value="year"></span><br><span class="poster-denominator"><span data-value="ai"></span> of <span data-value="total"></span> collected records</span></p>
+          <div class="poster-theme"><span>Leading AI theme</span><strong data-value="topTheme"></strong></div>
+        </div>
+      </section>
+
+      <nav class="story-nav" aria-label="Recap navigation" hidden>
+        <button id="previous" type="button"><span aria-hidden="true">←</span> Previous</button>
+        <button id="next" type="button"></button>
+      </nav>
+    </main>
+    <footer class="shell page-footer">
+      <p>Independent analysis of public SIOP conference records</p>
+      <a href="https://github.com/tristowww/siop-conference-data-viz/blob/main/scripts/siop_wrapped.sql">View the SQL <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>

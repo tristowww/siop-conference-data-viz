@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SIOP AI Shift</title>
+    <link rel="stylesheet" href="styles.css?v=20260520-explorer-map" />
+    <script src="https://cdn.jsdelivr.net/npm/d3@7" defer></script>
+    <script src="app.js?v=20261113-voice" defer></script>
+  <link rel="stylesheet" href="research-web.css?v=20261113">
+</head>
+  <body class="research-web siop-project">
+    <a class="skip-link" href="#home-step">Skip to story</a>
+
+    <!--
+      EDITING MAP
+      Most visible page copy lives in this file. Search for data-edit-id values when
+      annotating or revising a specific section.
+
+      Do not rename IDs used by JavaScript unless you also update app.js:
+      shift-map, shift-year-range, shift-year-pills, shift-play, shift-map-canvas,
+      shift-mode-controls, shift-quick-read, shift-map-panel,
+      guide-prev, guide-next, guide-progress, tooltip.
+    -->
+
+    <!-- EDIT SECTION: Navigation. Labels here should stay short because this header is compact on mobile. -->
+    <header class="site-nav" aria-label="Site navigation" data-edit-id="site-nav">
+      <a class="brand-mark guide-nav" href="#home-step" data-guide-target="home" aria-label="SIOP AI Shift home">
+        <span aria-hidden="true"></span>
+        <strong data-edit-id="nav-brand">SIOP AI Shift</strong>
+      </a>
+      <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="story-nav">
+        Menu
+      </button>
+      <nav id="story-nav" class="nav-links" aria-label="Story sections">
+        <button class="guide-nav active" type="button" data-guide-target="home">Home</button>
+        <button class="guide-nav" type="button" data-guide-target="overview">Explore</button>
+        <a href="wrapped.html">Wrapped</a>
+        <button class="guide-nav" type="button" data-guide-target="meaning">Meaning</button>
+        <button class="guide-nav" type="button" data-guide-target="takeaway">So what</button>
+        <a
+          href="https://github.com/tristowww/siop-conference-data-viz/tree/main/data/raw"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Raw data
+        </a>
+      </nav>
+      <div class="guide-controls" aria-label="Guided story controls">
+        <button id="guide-prev" type="button">Previous</button>
+        <span id="guide-progress" aria-live="polite">Home 1 of 4</span>
+        <button id="guide-next" type="button">Next</button>
+      </div>
+    </header>
+    <main class="guide-main">
+      <!-- EDIT SECTION: Home. This is the opening Explorer Map and main interactive visual. -->
+      <section
+        id="home-step"
+        class="home-panel home-playground guided-step is-active"
+        data-guide-step="home"
+        data-edit-id="section-home"
+        aria-labelledby="home-title"
+      >
+        <div class="guide-step-label" data-edit-id="home-step-label">Home <span>1 of 4</span></div>
+        <p class="eyebrow" data-edit-id="home-eyebrow">SIOP 2022 to 2026 program analysis</p>
+        <h1 id="home-title" data-edit-id="home-title">How has AI discussion changed at SIOP?</h1>
+        <p class="hero-copy" data-edit-id="home-intro-copy">
+          I'm interested in where AI shows up in the program, as well as how often. Compare 2022
+          through 2026, then open a theme to see the sessions behind the pattern, from selection
+          and assessment to teams, leadership and other parts of work.
+        </p>
+        <div id="shift-map" class="shift-map" aria-label="AI shift map" data-edit-id="explore-shift-map">
+          <div class="shift-map-topline" data-edit-id="explore-map-intro">
+            <div>
+              <span class="stat-label">AI topics across the program</span>
+              <strong>Choose a year, then click a theme to see examples.</strong>
+              <p>
+                Read the map from selection and assessment on the left to people and work contexts
+                on the right. Methods and governance sit in the middle.
+              </p>
+            </div>
+            <div class="shift-map-controls">
+              <label for="shift-year-range">Year</label>
+              <input id="shift-year-range" type="range" min="2022" max="2026" step="1" value="2026" />
+              <div id="shift-year-pills" class="shift-year-pills" aria-label="Choose shift map year"></div>
+              <div id="shift-mode-controls" class="shift-mode-controls" aria-label="Choose AI lens">
+                <button class="shift-mode active" type="button" data-shift-mode="all">All</button>
+                <button class="shift-mode" type="button" data-shift-mode="iside">I-side</button>
+                <button class="shift-mode" type="button" data-shift-mode="oside">O-side</button>
+              </div>
+              <button id="shift-play" class="shift-play" type="button">Play years</button>
+            </div>
+          </div>
+          <div id="shift-quick-read" class="shift-quick-read" aria-live="polite" data-edit-id="explore-quick-read">
+            <span>2026</span>
+            <strong>Move the year, switch the I/O lens, or click a theme bubble.</strong>
+          </div>
+          <div class="shift-map-body">
+            <!-- Dynamic chart target. The bubbles and axes are generated in app.js. -->
+            <div
+              id="shift-map-canvas"
+              class="shift-map-canvas"
+              role="img"
+              aria-label="AI Explorer Map from I-side assessment to O-side people and work context"
+            ></div>
+            <!-- Dynamic detail panel. This placeholder is replaced when app.js loads. -->
+            <aside id="shift-map-panel" class="shift-map-panel" aria-live="polite" data-edit-id="explore-detail-panel">
+              <span class="stat-label">Start here</span>
+              <strong>Choose a theme to see its details.</strong>
+              <p>
+                The bubbles show theme volume for the selected year. Trails show how those themes move
+                from 2022 to 2026.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDIT SECTION: Explore. This is the short interpretation after the Home Explorer Map. -->
+      <section
+        id="visibility-step"
+        class="section-band story-step guided-step"
+        data-guide-step="overview"
+        data-edit-id="section-explore"
+        aria-labelledby="page-title"
+      >
+        <div class="guide-step-label" data-edit-id="explore-step-label">Explore <span>2 of 4</span></div>
+        <div class="section-heading" data-edit-id="explore-heading">
+          <h2 id="page-title" data-edit-id="explore-title">What to notice in the Explorer Map.</h2>
+          <p data-edit-id="explore-intro-copy">
+            The theme groups are exploratory, and some sessions could fit in more than one.
+            I use them to look for patterns across years. Selection and assessment remain prominent,
+            while discussion of people and work contexts becomes more visible.
+          </p>
+        </div>
+        <div class="explore-note-grid" aria-label="Ways to read the Explorer Map" data-edit-id="explore-note-cards">
+          <article>
+            <span class="compare-label">Try first</span>
+            <h3>Play the years.</h3>
+            <p>Compare the bubble sizes and follow the trails to see how the themes change across years.</p>
+          </article>
+          <article>
+            <span class="compare-label">Then</span>
+            <h3>Compare I-side and O-side.</h3>
+            <p>Use the lens buttons to compare structured assessment work with people/work contexts.</p>
+          </article>
+          <article>
+            <span class="compare-label">Finally</span>
+            <h3>Open a theme.</h3>
+            <p>Click a bubble to see its five-year trail, top terms, and a few concrete session examples.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- EDIT SECTION: Meaning. This is the plain-language interpretation after the explore map. -->
+      <section
+        id="meaning-step"
+        class="section-band story-step guided-step"
+        data-guide-step="meaning"
+        data-edit-id="section-meaning"
+        aria-labelledby="side-title"
+      >
+        <div class="guide-step-label" data-edit-id="meaning-step-label">Meaning <span>3 of 4</span></div>
+        <div class="section-heading" data-edit-id="meaning-heading">
+          <h2 id="side-title" data-edit-id="meaning-title">Why I think the shift matters.</h2>
+          <p data-edit-id="meaning-main-copy">
+            What interests me is the range of questions people are asking about AI. Alongside
+            scoring and prediction, the program includes more discussion of how people use AI at work.
+            That tells me about these conference records, not how the whole field has changed.
+          </p>
+          <p class="microcopy" data-edit-id="meaning-side-definition">
+            Here, I-side means selection and assessment. O-side is teams, leadership, learning,
+            culture, employee experience, and work design.
+          </p>
+        </div>
+        <div class="meaning-summary-grid" aria-label="What the shift means" data-edit-id="meaning-summary-cards">
+          <article data-edit-id="meaning-card-what-stays">
+            <span class="compare-label">What stays</span>
+            <h3>Selection and assessment still matter.</h3>
+            <p>
+              AI still shows up in the expected I-side places: scoring, prediction, validation,
+              fairness, cheating, and assessment design.
+            </p>
+          </article>
+          <article data-edit-id="meaning-card-what-changes">
+            <span class="compare-label">What changes</span>
+            <h3>More discussion focuses on people at work.</h3>
+            <p>
+              Training, coaching, leadership, culture, accessibility, and work design depend more on
+              judgment, trust, timing, and the messiness of real work.
+            </p>
+          </article>
+          <article data-edit-id="meaning-card-why-it-matters">
+            <span class="compare-label">Why it matters</span>
+            <h3>The design problem changes.</h3>
+            <p>
+              For coaching, leadership and culture, I'd also want to ask whether AI helped people
+              understand or make a decision about their work. Getting a score right is only part
+              of what I'd want to evaluate.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- EDIT SECTION: So what. This is the final portfolio takeaway. -->
+      <section
+        id="takeaway-step"
+        class="section-band closing-band guided-step"
+        data-guide-step="takeaway"
+        data-edit-id="section-takeaway"
+        aria-labelledby="closing-title"
+      >
+        <div class="guide-step-label" data-edit-id="takeaway-step-label">So what <span>4 of 4</span></div>
+        <div class="section-heading" data-edit-id="takeaway-heading">
+          <h2 id="closing-title" data-edit-id="takeaway-title">I want to understand what people are using AI for.</h2>
+          <p data-edit-id="takeaway-main-copy">
+            In these collected SIOP records, AI discussion includes a wider range of work contexts
+            over time. Selection and assessment remain part of it, alongside more visible discussion
+            of training, coaching, leadership, culture, accessibility and work design.
+          </p>
+        </div>
+        <div class="closing-grid" data-edit-id="takeaway-summary-cards">
+          <article data-edit-id="takeaway-card-what-changed">
+            <span class="stat-label">What changed</span>
+            <strong>More AI discussion across more topics</strong>
+            <p>More sessions mention AI, and org-side topics become easier to see in the program mix.</p>
+          </article>
+          <article data-edit-id="takeaway-card-why-it-matters">
+            <span class="stat-label">Why it matters</span>
+            <strong>The design problem changes</strong>
+            <p>For these uses, I'd want to consider judgment, trust, learning and the situation people are working in.</p>
+          </article>
+          <article data-edit-id="takeaway-card-how-to-read-it">
+            <span class="stat-label">How to read it</span>
+            <strong>Keep the source in mind</strong>
+            <p>The source records differ across years. These charts describe the collected sessions; they don't establish adoption across the field or workplaces.</p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+    <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+  </body>
+</html>
