@@ -6,6 +6,16 @@ This project looks at public session information from the Society for Industrial
 
 **[Open the interactive visualization](https://tristowww.github.io/siop-conference-data-viz/)** · [Explore the saved data](app/data/siop_ai_story.json) · [Data workflow and build notes](docs/DEVELOPMENT.md)
 
+## SIOP Wrapped
+
+Pick a year from 2022 to 2026 and flip through five cards on AI in the program. See what share of the collected records were AI-related, which themes led, and a session example from each of the top three. Download a square recap of the edition you choose.
+
+**[Play SIOP Wrapped](https://tristowww.github.io/siop-conference-data-viz/wrapped.html)** · **[Read the SQL](scripts/siop_wrapped.sql)**
+
+The recap is a small SQLite analysis of the [processed session records](data/processed/siop_ai_story_sessions.csv). The query counts the records, uses `LAG` for year-over-year changes, and uses `ROW_NUMBER` to rank themes within each year. [A Python standard-library script](scripts/build_siop_wrapped.py) exports the results as [JSON](app/data/siop_wrapped.json) for the static site. Rebuild it from the repository root with `python scripts/build_siop_wrapped.py`.
+
+## SIOP AI Explorer
+
 [![SIOP AI Explorer Map showing the 2026 theme bubbles, I/O context labels, and focus tray](docs/siop-explorer-preview.jpg)](https://tristowww.github.io/siop-conference-data-viz/)
 
 ## A quick read of the saved results
@@ -33,7 +43,7 @@ The visualization is a static HTML/CSS/JavaScript app with bundled analysis data
 python -m http.server 8000 --directory app
 ```
 
-Open `http://localhost:8000`. Previewing the app does not collect new data or rerun the analysis.
+Open `http://localhost:8000` for the Explorer or `http://localhost:8000/wrapped.html` for SIOP Wrapped. Both pages use bundled results. Wrapped runs directly in the browser when served locally.
 
 ## Methods and development
 

@@ -54,6 +54,10 @@ data/processed/sessions_*_archive.csv + 2025/2026 processed files
   -> scripts/build_comparison_dataset.py
   -> scripts/build_ai_story_dataset.py
   -> app visualization + data/processed/siop_ai_missing_authors.csv
+
+data/processed/siop_ai_story_sessions.csv
+  -> scripts/build_siop_wrapped.py + scripts/siop_wrapped.sql
+  -> app/data/siop_wrapped.json -> app/wrapped.html
 ```
 
 ## Scraping guardrails
@@ -108,6 +112,14 @@ Build the AI shift story dataset used by the static app:
 ```bash
 python scripts/build_ai_story_dataset.py
 ```
+
+Build the annual SIOP Wrapped editions after refreshing the AI shift story dataset:
+
+```bash
+python scripts/build_siop_wrapped.py
+```
+
+[The SQLite query](../scripts/siop_wrapped.sql) uses the existing AI flags and primary themes. Every collected record belongs in its year's denominator. The query ranks nonempty themes among flagged records by count, breaking ties alphabetically. It uses the previous collected year's share for percentage-point comparisons. Session examples come from the corresponding theme and year. The query gives priority to selected titles and otherwise favors readable titles with a visible AI signal.
 
 Preview the static app locally:
 

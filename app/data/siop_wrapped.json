@@ -1,0 +1,144 @@
+{
+  "editions": [
+    {
+      "year": 2022,
+      "total_records": 729,
+      "ai_records": 90,
+      "ai_share": 0.12345679012345678,
+      "previous_year": null,
+      "change_pp": null,
+      "themes": [
+        {
+          "rank": 1,
+          "theme": "Education, methods, and research tools",
+          "records": 26,
+          "example": "Natural Language Processing With R and Python"
+        },
+        {
+          "rank": 2,
+          "theme": "Leadership, culture, and teams",
+          "records": 15,
+          "example": "Robot or Not: Is AI the Future of HR?"
+        },
+        {
+          "rank": 3,
+          "theme": "Selection and hiring",
+          "records": 13,
+          "example": "AI in Hiring and Applicant Attraction"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "total_records": 825,
+      "ai_records": 73,
+      "ai_share": 0.08848484848484849,
+      "previous_year": 2022,
+      "change_pp": -3.4971941638608297,
+      "themes": [
+        {
+          "rank": 1,
+          "theme": "Learning, coaching, and development",
+          "records": 17,
+          "example": "Applying Deep Learning Techniques to Answer Organizational Questions"
+        },
+        {
+          "rank": 2,
+          "theme": "Selection and hiring",
+          "records": 15,
+          "example": "Addressing NYC Regulatory Changes for the Use of Automated Employee Decision Tools"
+        },
+        {
+          "rank": 3,
+          "theme": "Assessment automation",
+          "records": 10,
+          "example": "Advice From Algorithms: An Integrative Conceptual Review and Practical Implications"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "total_records": 829,
+      "ai_records": 127,
+      "ai_share": 0.15319662243667068,
+      "previous_year": 2023,
+      "change_pp": 6.471177395182219,
+      "themes": [
+        {
+          "rank": 1,
+          "theme": "Education, methods, and research tools",
+          "records": 33,
+          "example": "AI Remembers It All Too Well: The Power of AI in Personality Interviews"
+        },
+        {
+          "rank": 2,
+          "theme": "Selection and hiring",
+          "records": 21,
+          "example": "AI in Employee Selection Update: State and Local Laws, Federal Guidance, and Litigation"
+        },
+        {
+          "rank": 3,
+          "theme": "Assessment automation",
+          "records": 18,
+          "example": "Applicant Reactions to Automated Assessments: Moderation by Job Type"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "total_records": 509,
+      "ai_records": 134,
+      "ai_share": 0.2632612966601179,
+      "previous_year": 2024,
+      "change_pp": 11.00646742234472,
+      "themes": [
+        {
+          "rank": 1,
+          "theme": "Education, methods, and research tools",
+          "records": 25,
+          "example": "A Foundational Model of Rapidly Prototyping LLM Data Tools for I-Os"
+        },
+        {
+          "rank": 2,
+          "theme": "Leadership, culture, and teams",
+          "records": 23,
+          "example": "Agents at Work: I-O Psychology’s Role in Shaping Effective Human–AI Collaboration"
+        },
+        {
+          "rank": 3,
+          "theme": "Assessment automation",
+          "records": 21,
+          "example": "Advancing Noncognitive Assessment: Technology and Methodology Innovations in FC Testing"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "total_records": 552,
+      "ai_records": 169,
+      "ai_share": 0.3061594202898551,
+      "previous_year": 2025,
+      "change_pp": 4.289812362973722,
+      "themes": [
+        {
+          "rank": 1,
+          "theme": "Leadership, culture, and teams",
+          "records": 31,
+          "example": "AI in Leadership: Impacts on Employee Performance and Well-Being"
+        },
+        {
+          "rank": 2,
+          "theme": "Learning, coaching, and development",
+          "records": 26,
+          "example": "AI Agents at Work: Evidence on Learning, Coaching and Socioemotional Support"
+        },
+        {
+          "rank": 3,
+          "theme": "Assessment automation",
+          "records": 24,
+          "example": "Advancing the Science and Practice of Situational Judgment Tests With AI"
+        }
+      ]
+    }
+  ]
+}
